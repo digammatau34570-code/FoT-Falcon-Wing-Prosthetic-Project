@@ -4,23 +4,24 @@
 
 const int motorPin1= 9;
 const int motorPin2 = 11;
-const int buttonPin = 3;
-int buttonReading = LOW;
+const int myowarePin = 3;
+int myowareReading = 0;
 
 void setup() {
   pinMode(motorPin1, OUTPUT);
   pinMode(motorPin2, OUTPUT);
-  pinMode(buttonPin, INPUT);
+  pinMode(myowarePin, INPUT);
 }
 
 void loop() {
-  buttonReading= digitalRead(buttonPin);
-  if (buttonReading == LOW) {
+  myowareReading = analogRead(buttonPin);
+  while (myowareReading >= 650) {
     delay(200);
     digitalWrite(motorPin1, HIGH);
     digitalWrite(motorPin2, HIGH);
   }
   else {
+    delay(200);
     digitalWrite(motorPin1, LOW);
     digitalWrite(motorPin2, LOW);
   }
