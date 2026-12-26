@@ -14,7 +14,7 @@ void setup() {
 }
 
 void loop() {
-  myowareReading = analogRead(buttonPin);
+  myowareReading = analogRead(myowarePin);
   while (myowareReading >= 650) {
     delay(200);
     digitalWrite(motorPin1, HIGH);
